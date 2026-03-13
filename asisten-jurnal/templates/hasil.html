@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Ekstraksi Jurnal Terapi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .area-baca {
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        .area-baca table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 20px; }
+        .area-baca table, .area-baca th, .area-baca td { border: 1px solid #cbd5e1; padding: 12px; text-align: left;}
+        .area-baca th { background-color: #f1f5f9; color: #0f172a; font-weight: bold; }
+        .area-baca ul, .area-baca ol { margin-left: 20px; margin-bottom: 15px; }
+        .area-baca li { margin-bottom: 5px; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen py-10">
+
+    <div class="max-w-4xl mx-auto px-4 mb-6 flex justify-between items-center">
+        <a href="/" class="bg-white hover:bg-gray-50 text-gray-700 font-semibold py-2 px-6 border border-gray-300 rounded shadow-sm transition duration-150">
+            &larr; Ekstrak Jurnal Lain
+        </a>
+        <button onclick="salinKonten()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded shadow-lg flex items-center transition duration-150">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+            Copy Ringkasan
+        </button>
+    </div>
+
+    <div class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl shadow-2xl border-t-8 border-blue-500 area-baca" id="area-hasil">
+        {{ konten_hasil | safe }}
+    </div>
+
+    <script>
+        function salinKonten() {
+            var range = document.createRange();
+            range.selectNode(document.getElementById("area-hasil"));
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            document.execCommand("copy");
+            window.getSelection().removeAllRanges();
+            alert("✅ Ringkasan jurnal berhasil disalin!");
+        }
+    </script>
+</body>
+</html>
